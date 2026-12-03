@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { MoreVertical, Tag, Package } from 'lucide-react'
 import { toast } from 'sonner'
 import { supabase } from '../../lib/supabase'
-import { filterActiveProducts, markProductDeleted } from '../../lib/deletionSync'
+import { fetchSafeProductsList } from '../../data/productService'
+import { markProductDeleted } from '../../lib/deletionSync'
 import EditStockModal from './EditStockModal'
 import beginnerTarantula from '../../assets/image/beginner-tarantula-care.webp'
 
@@ -38,11 +39,11 @@ const InventoryTable = () => {
   const fetchInventoryItems = async () => {
     try {
       setLoading(true)
-      const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false })
-      if (error) console.error('Fetch inventory error:', error)
+      const activeData = await fetchSafeProductsList({ includeThumbnails: true })
 
-      const rawData = (data && Array.isArray(data)) ? data : []
-      const activeData = filterActiveProducts(rawData)
+      if (activeData === null) {
+        return
+      }
 
       if (activeData.length > 0) {
         const mapped = activeData.map(p => {
@@ -79,7 +80,6 @@ const InventoryTable = () => {
       }
     } catch (e) {
       console.warn('Inventory fetch notice:', e)
-      setItems([])
     } finally {
       setLoading(false)
     }

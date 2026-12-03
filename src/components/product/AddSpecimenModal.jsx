@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { X, Plus, Trash2, Tag, Layers, Image as ImageIcon, Upload } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { unmarkProductDeleted } from '../../lib/deletionSync'
+import { primeProductCache } from '../../data/productService'
+import { compressImageFile, compressImageDataUrl, isHugeDataUrl } from '../../lib/imageUtils'
 import { toast } from 'sonner'
 
 const DEFAULT_SIZES_BY_CATEGORY = {
@@ -73,21 +75,22 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
     setPhotos(prev => prev.filter((_, i) => i !== index))
   }
 
-  const handleFileUpload = (index, file) => {
+  const handleFileUpload = async (index, file) => {
     if (!file) return
     if (!file.type.startsWith('image/')) {
       toast.error('Please select an image file (PNG, JPG, WebP)')
       return
     }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error('Image size must be under 5MB')
+    if (file.size > 15 * 1024 * 1024) {
+      toast.error('Image size must be under 15MB')
       return
     }
-    const reader = new FileReader()
-    reader.onload = (e) => {
-      handlePhotoChange(index, e.target.result)
+    try {
+      const compressed = await compressImageFile(file, { maxSize: 900, quality: 0.78 })
+      handlePhotoChange(index, compressed)
+    } catch {
+      toast.error('Failed to process image file')
     }
-    reader.readAsDataURL(file)
   }
 
   const handleChange = (e) => {
@@ -142,18 +145,27 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
         options: validSizes
       } : null
 
-      // Filter and format photos (max 4)
-      const validPhotos = photos.map(p => (typeof p === 'string' ? p.trim() : '')).filter(Boolean)
-      const primaryPhoto = validPhotos[0] || 'https://images.unsplash.com/photo-1589464980073-f3d8e1d8e6ba?w=600&fit=crop'
-      const finalPhotosList = validPhotos.length > 0 ? validPhotos.slice(0, 4) : [primaryPhoto]
+      // Filter and format photos (max 4), auto-compressing any oversized data URLs
+      const rawValidPhotos = photos.map(p => (typeof p === 'string' ? p.trim() : '')).filter(Boolean).slice(0, 4)
+      const compressedPhotos = await Promise.all(
+        rawValidPhotos.map(p => isHugeDataUrl(p) ? compressImageDataUrl(p, { maxSize: 900, quality: 0.78 }) : Promise.resolve(p))
+      )
+      const primaryPhoto = compressedPhotos[0] || 'https://images.unsplash.com/photo-1589464980073-f3d8e1d8e6ba?w=600&fit=crop'
+      const finalPhotosList = compressedPhotos.length > 0 ? compressedPhotos : [primaryPhoto]
+      const compactThumb = primaryPhoto.startsWith('data:image/')
+        ? await compressImageDataUrl(primaryPhoto, { maxSize: 420, quality: 0.72 })
+        : primaryPhoto
 
-      let descWithMeta = formData.description?.trim() || ''
+      let descWithSizes = formData.description?.trim() || ''
       if (variantsPayload) {
-        descWithMeta += `\n\n<!--SIZES:${JSON.stringify(variantsPayload)}-->`
+        descWithSizes += `\n\n<!--SIZES:${JSON.stringify(variantsPayload)}-->`
       }
-      if (finalPhotosList.length > 0) {
-        descWithMeta += `\n\n<!--IMAGES:${JSON.stringify(finalPhotosList)}-->`
-      }
+      const descWithImagesFallback = finalPhotosList.length > 0
+        ? `${descWithSizes}\n\n<!--IMAGES:${JSON.stringify(finalPhotosList)}-->`
+        : descWithSizes
+
+      const parsedStock = parseInt(formData.stock, 10)
+      const finalStock = Number.isFinite(parsedStock) ? parsedStock : 10
 
       const newProduct = {
         name: formData.name.trim(),
@@ -163,14 +175,14 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
         sub_category: formData.sub_category,
         origin_tag: formData.origin_tag,
         price: basePriceNum,
-        stock: parseInt(formData.stock) || 10,
-        is_low_stock: (parseInt(formData.stock) || 10) < 5,
+        stock: finalStock,
+        is_low_stock: finalStock < 5,
         is_featured: false,
         ref_number: formData.ref_number,
         image: primaryPhoto,
-        thumbnail: primaryPhoto,
+        thumbnail: compactThumb,
         images: finalPhotosList,
-        description: descWithMeta
+        description: descWithSizes
       }
 
       // Try inserting full payload with variants column and images column
@@ -186,9 +198,9 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
         res = await supabase.from('products').insert([newProduct]).select('*')
       }
 
-      // Fallback 2: If images array column doesn't exist, remove images property (metadata already in description)
+      // Fallback 2: If images array column doesn't exist, remove images property and store image list in description
       if (res.error) {
-        const withoutImagesCol = { ...newProduct }
+        const withoutImagesCol = { ...newProduct, description: descWithImagesFallback }
         delete withoutImagesCol.images
         res = await supabase.from('products').insert([withoutImagesCol]).select('*')
       }
@@ -203,7 +215,7 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
           stock: newProduct.stock,
           image: newProduct.image,
           thumbnail: newProduct.thumbnail,
-          description: newProduct.description
+          description: descWithImagesFallback
         }
         res = await supabase.from('products').insert([corePayload]).select('*')
       }
@@ -226,18 +238,22 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
         throw new Error(res.error.message || 'Failed to save specimen to database')
       }
 
-      const createdItem = (res.data && res.data[0]) ? res.data[0] : newProduct
+      const createdItem = (res.data && res.data[0])
+        ? res.data[0]
+        : { ...newProduct, created_at: new Date().toISOString() }
+
       if (createdItem.id) {
         unmarkProductDeleted(createdItem.id)
       }
+      primeProductCache(createdItem)
+
+      toast.success(`Specimen "${formData.name}" added to Conservatory & Shop!`)
+      if (onSpecimenAdded) onSpecimenAdded(createdItem)
 
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('tocos:data_changed'))
         window.dispatchEvent(new Event('storage'))
       }
-
-      toast.success(`Specimen "${formData.name}" added to Conservatory & Shop!`)
-      if (onSpecimenAdded) onSpecimenAdded(createdItem)
 
       // Reset form
       setFormData({

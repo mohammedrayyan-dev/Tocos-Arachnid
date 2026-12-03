@@ -44,7 +44,7 @@ const InventoryStats = () => {
       // 1. Fetch Products
       let products = []
       try {
-        const { data } = await supabase.from('products').select('*')
+        const { data } = await supabase.from('products').select('id, stock, price, is_hidden, is_archived')
         if (data && Array.isArray(data)) products = filterActiveProducts(data)
       } catch (e) {}
 

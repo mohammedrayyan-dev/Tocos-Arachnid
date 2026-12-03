@@ -1,7 +1,14 @@
-import { Trash2 } from 'lucide-react'
+import { Trash2, ExternalLink } from 'lucide-react'
+import { Link } from 'react-router-dom'
+
+const toSlug = (str) => (str ? String(str).toLowerCase().replace(/\s+/g, '-') : '')
 
 const AdminProductCard = ({ product, isSelected, onDelete }) => {
   const {
+    id,
+    slug,
+    category,
+    sub_category,
     image,
     isFeatured,
     isHidden,
@@ -13,6 +20,8 @@ const AdminProductCard = ({ product, isSelected, onDelete }) => {
     isArchived,
     refNumber
   } = product
+
+  const productPath = `/${toSlug(category || 'tarantulas')}/${toSlug(sub_category || 'terrestrial')}/${slug || id}`
 
   return (
     <div className={`bg-white rounded-xl overflow-hidden transition duration-200 flex flex-col justify-between group ${
@@ -91,10 +100,20 @@ const AdminProductCard = ({ product, isSelected, onDelete }) => {
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <span className="font-hanken text-[10px] text-[#6E756F]">
             Ref: {refNumber}
           </span>
+          {(slug || id) && (
+            <Link
+              to={productPath}
+              className="text-[10px] font-bold text-[#163422] hover:underline flex items-center gap-0.5"
+              title="Open product page"
+            >
+              <span>View</span>
+              <ExternalLink className="w-3 h-3" />
+            </Link>
+          )}
         </div>
       </div>
     </div>

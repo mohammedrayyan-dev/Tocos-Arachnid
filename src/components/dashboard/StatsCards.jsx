@@ -63,7 +63,7 @@ const StatsCards = () => {
       // 3. Fetch Stock Sum from DB
       let stockSum = 0
       try {
-        const { data: products } = await supabase.from('products').select('*')
+        const { data: products } = await supabase.from('products').select('id, stock')
         if (products && Array.isArray(products)) {
           const activeProducts = filterActiveProducts(products)
           stockSum = activeProducts.reduce((acc, p) => acc + (p.stock || 0), 0)

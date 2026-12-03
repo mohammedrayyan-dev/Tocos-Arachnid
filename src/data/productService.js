@@ -194,65 +194,168 @@ try {
     }
 } catch (e) {}
 
-export const getAllProducts = async (retries = 2) => {
-    try {
-        const { data, error } = await supabase.from("products").select("*").order("created_at", { ascending: false })
-        if (!error && Array.isArray(data)) {
-            const activeData = filterActiveProducts(data)
-            return activeData.map(p => {
-                const resolvedImg = resolveProductImage(p)
-                const priceNum = Number(p.price) || 0
-                const formatted = {
-                    ...p,
-                    price: priceNum,
-                    thumbnail: resolvedImg,
-                    image: resolvedImg,
-                    in_stock: p.in_stock !== false && (p.stock === undefined || p.stock === null || Number(p.stock) > 0)
-                }
-                return categorizeProduct(formatted)
-            })
-        }
-    } catch (e) {
-        console.warn("Supabase client fetch notice, executing direct REST fetch:", e)
-    }
+// Lightweight metadata columns (excludes large image/description blobs to prevent DB statement timeouts)
+const PRODUCT_META_COLUMNS = "id,slug,name,price,in_stock,scientific_name,created_at,discounted_price,residence,featured,temperament,species,care_level,variants,category,sub_category,common_name,stock,is_low_stock,is_featured,is_hidden,is_archived,featured_type,origin_tag,ref_number"
+const thumbnailCache = new Map()
+let bulkThumbnailsTimedOut = false
 
-    // Direct REST fetch fallback if supabase-js client encounters Chrome HTTP2 errors
+const getRestBaseUrl = () => {
+    return (import.meta.env.DEV && typeof window !== 'undefined')
+        ? `${window.location.origin}/supabase-rest`
+        : import.meta.env.VITE_SUPABASE_URL
+}
+
+const getRestHeaders = () => ({
+    apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+})
+
+export const primeProductCache = (product) => {
+    if (!product?.id) return
+    const thumb = product.thumbnail || product.image || (Array.isArray(product.images) && product.images[0])
+    if (thumb && typeof thumb === 'string' && thumb.trim() !== '') {
+        thumbnailCache.set(String(product.id), thumb)
+    }
+}
+
+const formatProductRow = (p) => {
+    const resolvedImg = resolveProductImage(p)
+    const priceNum = Number(p.price) || 0
+    const formatted = {
+        ...p,
+        price: priceNum,
+        thumbnail: resolvedImg,
+        image: resolvedImg,
+        in_stock: p.in_stock !== false && (p.stock === undefined || p.stock === null || Number(p.stock) > 0)
+    }
+    return categorizeProduct(formatted)
+}
+
+const fetchWithTimeout = async (url, options = {}, timeoutMs = 3500) => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), timeoutMs)
     try {
-        const baseUrl = (import.meta.env.DEV && typeof window !== 'undefined')
-            ? `${window.location.origin}/supabase-rest`
-            : import.meta.env.VITE_SUPABASE_URL
-        const url = `${baseUrl}/rest/v1/products?select=*&order=created_at.desc`
-        const res = await fetch(url, {
-            headers: {
-                apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
-                Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
-            },
-            cache: 'no-store'
-        })
-        if (res.ok) {
-            const data = await res.json()
-            if (Array.isArray(data)) {
-                const activeData = filterActiveProducts(data)
-                return activeData.map(p => {
-                    const resolvedImg = resolveProductImage(p)
-                    const priceNum = Number(p.price) || 0
-                    const formatted = {
-                        ...p,
-                        price: priceNum,
-                        thumbnail: resolvedImg,
-                        image: resolvedImg,
-                        in_stock: p.in_stock !== false && (p.stock === undefined || p.stock === null || Number(p.stock) > 0)
+        return await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' })
+    } finally {
+        clearTimeout(timer)
+    }
+}
+
+const hydrateThumbnails = async (rows) => {
+    if (!Array.isArray(rows) || rows.length === 0) return rows
+    const missingIds = rows.map(r => String(r.id)).filter(id => !thumbnailCache.has(id))
+
+    if (missingIds.length > 0) {
+        const baseUrl = getRestBaseUrl()
+        const headers = getRestHeaders()
+
+        // Try fast single bulk query first unless previously detected slow/bloated
+        if (!bulkThumbnailsTimedOut) {
+            try {
+                const res = await fetchWithTimeout(`${baseUrl}/rest/v1/products?select=id,thumbnail`, { headers }, 3000)
+                if (res.ok) {
+                    const thumbRows = await res.json()
+                    if (Array.isArray(thumbRows)) {
+                        thumbRows.forEach(tr => {
+                            if (tr?.id && tr.thumbnail) {
+                                thumbnailCache.set(String(tr.id), tr.thumbnail)
+                            }
+                        })
                     }
-                    return categorizeProduct(formatted)
-                })
+                } else {
+                    bulkThumbnailsTimedOut = true
+                }
+            } catch {
+                bulkThumbnailsTimedOut = true
             }
         }
-    } catch (directErr) {
-        console.error("Direct fetch error:", directErr)
+
+        // If bulk timed out (e.g. legacy multi-MB rows in table), fetch missing thumbnails individually with safe timeout
+        const stillMissing = rows.map(r => String(r.id)).filter(id => !thumbnailCache.has(id))
+        if (stillMissing.length > 0 && bulkThumbnailsTimedOut) {
+            await Promise.allSettled(
+                stillMissing.map(async (id) => {
+                    try {
+                        const res = await fetchWithTimeout(
+                            `${baseUrl}/rest/v1/products?id=eq.${encodeURIComponent(id)}&select=id,thumbnail`,
+                            { headers },
+                            2500
+                        )
+                        if (res.ok) {
+                            const data = await res.json()
+                            if (Array.isArray(data) && data[0]?.thumbnail) {
+                                thumbnailCache.set(id, data[0].thumbnail)
+                            }
+                        }
+                    } catch {
+                        // Individual oversized row timed out — resolveProductImage fallback will handle it
+                    }
+                })
+            )
+        }
+    }
+
+    return rows.map(r => {
+        const cached = thumbnailCache.get(String(r.id))
+        return cached ? { ...r, thumbnail: cached, image: r.image || cached } : r
+    })
+}
+
+export const fetchSafeProductsList = async ({ includeThumbnails = true } = {}) => {
+    let rawRows = null
+
+    try {
+        const { data, error } = await supabase
+            .from("products")
+            .select(PRODUCT_META_COLUMNS)
+            .order("created_at", { ascending: false })
+
+        if (!error && Array.isArray(data)) {
+            rawRows = data
+        } else if (error) {
+            // Fallback to core columns if any optional column doesn't exist
+            const core = await supabase
+                .from("products")
+                .select("id,slug,name,price,category,sub_category,origin_tag,common_name,stock,is_hidden,is_archived,is_featured,created_at")
+                .order("created_at", { ascending: false })
+            if (!core.error && Array.isArray(core.data)) {
+                rawRows = core.data
+            }
+        }
+    } catch (e) {
+        console.warn("Supabase metadata fetch notice, trying REST fallback:", e)
+    }
+
+    if (rawRows === null) {
+        try {
+            const res = await fetchWithTimeout(
+                `${getRestBaseUrl()}/rest/v1/products?select=${PRODUCT_META_COLUMNS}&order=created_at.desc`,
+                { headers: getRestHeaders() },
+                5000
+            )
+            if (res.ok) {
+                const json = await res.json()
+                if (Array.isArray(json)) rawRows = json
+            }
+        } catch (err) {
+            console.error("Direct metadata REST fetch error:", err)
+        }
+    }
+
+    if (!Array.isArray(rawRows)) return null
+
+    const activeData = filterActiveProducts(rawRows)
+    return includeThumbnails ? await hydrateThumbnails(activeData) : activeData
+}
+
+export const getAllProducts = async (retries = 1) => {
+    const safeRows = await fetchSafeProductsList({ includeThumbnails: true })
+    if (Array.isArray(safeRows)) {
+        return safeRows.map(formatProductRow)
     }
 
     if (retries > 0) {
-        await new Promise(r => setTimeout(r, 400))
+        await new Promise(r => setTimeout(r, 300))
         return getAllProducts(retries - 1)
     }
 
@@ -261,9 +364,55 @@ export const getAllProducts = async (retries = 2) => {
 
 export const getProductBySlug = async (slug) => {
     if (!slug) return null
+    const cleanSlug = String(slug).trim()
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanSlug)
+
+    // 1. Direct single-product query by slug (avoids downloading entire catalog)
+    try {
+        let query = supabase.from("products").select("*")
+        query = isUuid ? query.or(`slug.ilike.${cleanSlug},id.eq.${cleanSlug}`) : query.ilike("slug", cleanSlug)
+        const { data, error } = await query.limit(1)
+        if (!error && Array.isArray(data) && data[0]) {
+            const active = filterActiveProducts([data[0]])
+            if (active.length > 0) {
+                primeProductCache(active[0])
+                return formatProductRow(active[0])
+            }
+            return null
+        }
+    } catch (e) {
+        console.warn("Single product query notice, trying REST fallback:", e)
+    }
+
+    // 2. Direct REST fallback for single product
+    try {
+        const filterParam = isUuid
+            ? `or=(slug.ilike.${encodeURIComponent(cleanSlug)},id.eq.${encodeURIComponent(cleanSlug)})`
+            : `slug=ilike.${encodeURIComponent(cleanSlug)}`
+        const res = await fetchWithTimeout(
+            `${getRestBaseUrl()}/rest/v1/products?${filterParam}&select=*&limit=1`,
+            { headers: getRestHeaders() },
+            6000
+        )
+        if (res.ok) {
+            const data = await res.json()
+            if (Array.isArray(data) && data[0]) {
+                const active = filterActiveProducts([data[0]])
+                if (active.length > 0) {
+                    primeProductCache(active[0])
+                    return formatProductRow(active[0])
+                }
+                return null
+            }
+        }
+    } catch (e) {
+        console.warn("Single product REST fallback notice:", e)
+    }
+
+    // 3. Final fallback across full list
     const all = await getAllProducts()
-    const cleanSlug = String(slug).toLowerCase()
-    return all.find(p => p.slug?.toLowerCase() === cleanSlug || String(p.id) === cleanSlug) || null
+    const lower = cleanSlug.toLowerCase()
+    return all.find(p => p.slug?.toLowerCase() === lower || String(p.id) === lower) || null
 }
 
 export const getProductsByCategory = async (category) => {

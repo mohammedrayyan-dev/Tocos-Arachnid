@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { supabase } from "../../lib/supabase"
-import { filterActiveProducts } from "../../lib/deletionSync"
+import { fetchSafeProductsList } from "../../data/productService"
 import { toast } from "sonner"
 import beginnerTarantula from "../../assets/image/beginner-tarantula-care.webp"
 
@@ -30,13 +30,13 @@ const LowStockAlerts = () => {
   const fetchLowStockItems = async () => {
     try {
       setLoading(true)
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .lt('stock', 5)
-        .order('stock', { ascending: true })
+      const allActive = await fetchSafeProductsList({ includeThumbnails: true })
+      if (allActive === null) return
 
-      const liveItems = (data && Array.isArray(data)) ? filterActiveProducts(data) : []
+      const liveItems = allActive
+        .filter(p => (p.stock ?? 0) < 5)
+        .sort((a, b) => (a.stock ?? 0) - (b.stock ?? 0))
+
       if (liveItems.length > 0) {
         const mapped = liveItems.map(p => ({
           id: p.id,
@@ -51,7 +51,6 @@ const LowStockAlerts = () => {
       }
     } catch (e) {
       console.warn('Low stock alerts notice:', e)
-      setAlerts([])
     } finally {
       setLoading(false)
     }

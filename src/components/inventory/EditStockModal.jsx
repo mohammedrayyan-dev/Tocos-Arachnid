@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { X, Tag, DollarSign, Package, Plus, Trash2, Image as ImageIcon, Upload } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
-import { getProductGalleryImages } from '../../data/productService'
+import { getProductGalleryImages, primeProductCache } from '../../data/productService'
+import { compressImageFile, compressImageDataUrl, isHugeDataUrl } from '../../lib/imageUtils'
 import { toast } from 'sonner'
 
 const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
@@ -9,9 +10,11 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
   const [mrpPrice, setMrpPrice] = useState('')
   const [discountPrice, setDiscountPrice] = useState('')
   const [photos, setPhotos] = useState([])
+  const [fullProduct, setFullProduct] = useState(null)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
+    let active = true
     if (item) {
       // Extract numeric values if formatted as currency strings
       const numericStock = typeof item.stockCount === 'number' 
@@ -27,8 +30,9 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
       setStockCount(numericStock)
       setMrpPrice(rawMrp)
       setDiscountPrice(rawPrice < rawMrp ? rawPrice : '')
+      setFullProduct(item.rawProduct || item)
 
-      // Extract existing images or fallback to thumbnail
+      // Show thumbnail immediately, then hydrate full gallery images for this single product
       const existingImages = getProductGalleryImages(item.rawProduct || item)
       if (existingImages.length > 0) {
         setPhotos(existingImages)
@@ -37,7 +41,23 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
       } else {
         setPhotos([])
       }
+
+      if (item.id && (!item.images || !item.description)) {
+        supabase
+          .from('products')
+          .select('id,images,description,thumbnail,image')
+          .eq('id', item.id)
+          .maybeSingle()
+          .then(({ data }) => {
+            if (!active || !data) return
+            setFullProduct(prev => ({ ...(prev || {}), ...data }))
+            const hydrated = getProductGalleryImages(data)
+            if (hydrated.length > 0) setPhotos(hydrated)
+          })
+          .catch(() => {})
+      }
     }
+    return () => { active = false }
   }, [item])
 
   if (!isOpen || !item) return null
@@ -69,21 +89,22 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
     setPhotos(prev => prev.filter((_, i) => i !== index))
   }
 
-  const handleFileUpload = (index, file) => {
+  const handleFileUpload = async (index, file) => {
     if (!file) return
     if (!file.type.startsWith('image/')) {
       toast.error('Please select an image file (PNG, JPG, WebP)')
       return
     }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error('Image size must be under 5MB')
+    if (file.size > 15 * 1024 * 1024) {
+      toast.error('Image size must be under 15MB')
       return
     }
-    const reader = new FileReader()
-    reader.onload = (e) => {
-      handlePhotoChange(index, e.target.result)
+    try {
+      const compressed = await compressImageFile(file, { maxSize: 900, quality: 0.78 })
+      handlePhotoChange(index, compressed)
+    } catch {
+      toast.error('Failed to process image file')
     }
-    reader.readAsDataURL(file)
   }
 
   const handleSave = async (e) => {
@@ -93,40 +114,48 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
     const finalStock = parseInt(stockCount) || 0
     const finalPrice = hasDiscount ? numericDiscount : numericMrp
 
-    const validPhotos = photos.map(p => (typeof p === 'string' ? p.trim() : '')).filter(Boolean)
-    const primaryPhoto = validPhotos[0] || item.thumbnail
-
-    // Embed in description as resilient metadata fallback
-    let updatedDesc = item.rawProduct?.description || item.description || ''
-    if (validPhotos.length > 0) {
-      updatedDesc = updatedDesc.replace(/<!--IMAGES:[\s\S]*?-->/g, '').trim() + `\n\n<!--IMAGES:${JSON.stringify(validPhotos)}-->`
-    }
-
     try {
+      const rawValidPhotos = photos.map(p => (typeof p === 'string' ? p.trim() : '')).filter(Boolean).slice(0, 4)
+      const compressedPhotos = await Promise.all(
+        rawValidPhotos.map(p => isHugeDataUrl(p) ? compressImageDataUrl(p, { maxSize: 900, quality: 0.78 }) : Promise.resolve(p))
+      )
+      const primaryPhoto = compressedPhotos[0] || item.thumbnail
+      const compactThumb = primaryPhoto && primaryPhoto.startsWith('data:image/')
+        ? await compressImageDataUrl(primaryPhoto, { maxSize: 420, quality: 0.72 })
+        : primaryPhoto
+
+      // Clean out legacy bloated <!--IMAGES:...--> from description
+      const cleanDescBase = String(fullProduct?.description || item.description || '')
+        .replace(/<!--IMAGES:[\s\S]*?-->/g, '')
+        .trim()
+      const descWithImagesFallback = compressedPhotos.length > 0
+        ? `${cleanDescBase}\n\n<!--IMAGES:${JSON.stringify(compressedPhotos)}-->`.trim()
+        : cleanDescBase
+
       let { error } = await supabase
         .from('products')
         .update({
           stock: finalStock,
           price: finalPrice,
-          original_price: numericMrp,
+          discounted_price: hasDiscount ? numericDiscount : null,
           is_low_stock: finalStock < 5,
           image: primaryPhoto,
-          thumbnail: primaryPhoto,
-          images: validPhotos,
-          description: updatedDesc
+          thumbnail: compactThumb,
+          images: compressedPhotos,
+          description: cleanDescBase
         })
         .eq('id', item.id)
 
       if (error) {
-        // Fallback without images column
+        // Fallback without images/discounted_price columns
         const retryRes = await supabase
           .from('products')
           .update({
             stock: finalStock,
             price: finalPrice,
             image: primaryPhoto,
-            thumbnail: primaryPhoto,
-            description: updatedDesc
+            thumbnail: compactThumb,
+            description: descWithImagesFallback
           })
           .eq('id', item.id)
 
@@ -140,6 +169,8 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
             .eq('id', item.id)
         }
       }
+
+      primeProductCache({ id: item.id, thumbnail: compactThumb, image: primaryPhoto })
 
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('tocos:data_changed'))
@@ -159,7 +190,7 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
           discountPercent,
           isLowStock: finalStock < 5,
           stockStatus: `${finalStock} in Stock`,
-          thumbnail: primaryPhoto
+          thumbnail: compactThumb
         })
       }
 

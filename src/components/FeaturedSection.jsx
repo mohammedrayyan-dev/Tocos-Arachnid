@@ -20,7 +20,16 @@ const FeaturedSection = ({ type, title, description }) => {
             }
         }
         load()
-        return () => { isCurrent = false }
+
+        const handleSync = () => load()
+        window.addEventListener("tocos:data_changed", handleSync)
+        window.addEventListener("storage", handleSync)
+
+        return () => {
+            isCurrent = false
+            window.removeEventListener("tocos:data_changed", handleSync)
+            window.removeEventListener("storage", handleSync)
+        }
     }, [type])
 
     if (loading) {

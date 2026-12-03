@@ -3,7 +3,7 @@ import { SlidersHorizontal } from 'lucide-react'
 
 const ProductFilterBar = ({ onFilterChange, onSortChange }) => {
   const [activeFilter, setActiveFilter] = useState('All')
-  const [sortBy, setSortBy] = useState('Price')
+  const [sortBy, setSortBy] = useState('Newest')
 
   const filters = ['All', 'Old World', 'New World']
 

@@ -103,8 +103,15 @@ const CategoryPage = () => {
       }
     }
     load()
+
+    const handleSync = () => load()
+    window.addEventListener("tocos:data_changed", handleSync)
+    window.addEventListener("storage", handleSync)
+
     return () => {
       isCurrent = false
+      window.removeEventListener("tocos:data_changed", handleSync)
+      window.removeEventListener("storage", handleSync)
     }
   }, [subCategoryLabel, categoryLabel])
 

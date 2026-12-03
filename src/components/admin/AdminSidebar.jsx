@@ -46,7 +46,7 @@ const AdminSidebar = ({ currentPage }) => {
 
         // Check Low Stock Products count
         try {
-          const { data: prods } = await supabase.from('products').select('*').lte('stock', 5)
+          const { data: prods } = await supabase.from('products').select('id, stock').lte('stock', 5)
           const validProds = (prods && Array.isArray(prods)) ? filterActiveProducts(prods) : []
           validProds.forEach(p => {
             const id = `stock_${p.id}`

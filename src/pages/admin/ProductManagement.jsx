@@ -1,21 +1,63 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import AdminSidebar from '../../components/admin/AdminSidebar'
 import ProductFilterBar from '../../components/product/ProductFilterBar'
 import AdminProductCard from '../../components/product/AdminProductCard'
 import AddSpecimenCard from '../../components/product/AddSpecimenCard'
 import AddSpecimenModal from '../../components/product/AddSpecimenModal'
 import { supabase } from '../../lib/supabase'
-import { filterActiveProducts, markProductDeleted } from '../../lib/deletionSync'
+import { fetchSafeProductsList } from '../../data/productService'
+import { markProductDeleted } from '../../lib/deletionSync'
 import { toast } from 'sonner'
 
 import beginnerTarantula from '../../assets/image/beginner-tarantula-care.webp'
 
+const mapProductToCard = (p) => {
+  const img = p.thumbnail || p.image || (Array.isArray(p.images) && p.images[0]) || beginnerTarantula
+  const priceNum = typeof p.price === 'number' ? p.price : parseFloat(String(p.price || 0).replace(/\D/g, '') || '0')
+  return {
+    id: p.id,
+    slug: p.slug || '',
+    image: img,
+    isFeatured: !!p.is_featured,
+    isHidden: !!p.is_hidden,
+    originTag: p.origin_tag || (p.sub_category?.toUpperCase().includes('OLD') ? 'OLD WORLD' : 'NEW WORLD'),
+    name: p.name,
+    sub_category: p.sub_category || 'Terrestrial',
+    category: p.category || 'Tarantulas',
+    rawPrice: priceNum,
+    price: `₹ ${priceNum.toLocaleString('en-IN')}`,
+    commonName: p.common_name || p.name,
+    stockCount: p.stock ?? 10,
+    isArchived: !!p.is_archived,
+    createdAt: p.created_at || new Date().toISOString(),
+    refNumber: p.ref_number || `AR-${String(p.id).slice(0, 4)}-A`
+  }
+}
+
 const ProductManagement = () => {
   const [filter, setFilter] = useState('All')
-  const [sortBy, setSortBy] = useState('Price')
+  const [sortBy, setSortBy] = useState('Newest')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [productsList, setProductsList] = useState([])
+
+  const fetchLiveProducts = useCallback(async () => {
+    try {
+      setLoading(true)
+      const activeData = await fetchSafeProductsList({ includeThumbnails: true })
+
+      if (activeData === null) {
+        toast.error('Unable to sync catalog from database. Retrying...')
+        return
+      }
+
+      setProductsList(activeData.map(mapProductToCard))
+    } catch (e) {
+      console.warn('Live products fetch notice:', e)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
 
   useEffect(() => {
     fetchLiveProducts()
@@ -36,49 +78,7 @@ const ProductManagement = () => {
       window.removeEventListener('tocos:data_changed', handleSync)
       window.removeEventListener('storage', handleSync)
     }
-  }, [])
-
-  const fetchLiveProducts = async () => {
-    try {
-      setLoading(true)
-      const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false })
-      if (error) console.error('Fetch products error:', error)
-      
-      const rawData = (data && Array.isArray(data)) ? data : []
-      const activeData = filterActiveProducts(rawData)
-
-      if (activeData.length > 0) {
-        const mapped = activeData.map(p => {
-          const img = p.thumbnail || p.image || (Array.isArray(p.images) && p.images[0]) || beginnerTarantula
-          const priceNum = typeof p.price === 'number' ? p.price : parseFloat(String(p.price).replace(/\D/g, '') || '0')
-          return {
-            id: p.id,
-            image: img,
-            isFeatured: !!p.is_featured,
-            isHidden: !!p.is_hidden,
-            originTag: p.origin_tag || (p.sub_category?.toUpperCase().includes('OLD') ? 'OLD WORLD' : 'NEW WORLD'),
-            name: p.name,
-            sub_category: p.sub_category || '',
-            category: p.category || '',
-            rawPrice: priceNum,
-            price: `₹ ${priceNum.toLocaleString('en-IN')}`,
-            commonName: p.common_name || p.name,
-            stockCount: p.stock ?? 10,
-            isArchived: !!p.is_archived,
-            refNumber: p.ref_number || `AR-${String(p.id).slice(0, 4)}-A`
-          }
-        })
-        setProductsList(mapped)
-      } else {
-        setProductsList([])
-      }
-    } catch (e) {
-      console.warn('Live products fetch notice:', e)
-      setProductsList([])
-    } finally {
-      setLoading(false)
-    }
-  }
+  }, [fetchLiveProducts])
 
   const handleDeleteProduct = async (product) => {
     if (!window.confirm(`Are you sure you want to delete specimen "${product.name}"?`)) return
@@ -110,12 +110,17 @@ const ProductManagement = () => {
     if (sortBy === 'Price') return b.rawPrice - a.rawPrice
     if (sortBy === 'Name') return a.name.localeCompare(b.name)
     if (sortBy === 'Stock') return b.stockCount - a.stockCount
-    if (sortBy === 'Newest') return b.id - a.id
+    if (sortBy === 'Newest') {
+      return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+    }
     return 0
   })
 
-  const handleSpecimenAdded = () => {
-    fetchLiveProducts()
+  const handleSpecimenAdded = (createdItem) => {
+    if (createdItem) {
+      const card = mapProductToCard(createdItem)
+      setProductsList(prev => [card, ...prev.filter(p => String(p.id) !== String(card.id))])
+    }
   }
 
   return (

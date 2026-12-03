@@ -123,7 +123,7 @@ const Notifications = () => {
       // 2. Fetch Real Low Stock Products from Supabase
       let lowStockProducts = []
       try {
-        const { data: dbProducts } = await supabase.from('products').select('*').lte('stock', 5).limit(20)
+        const { data: dbProducts } = await supabase.from('products').select('id, name, stock').lte('stock', 5).limit(20)
         if (dbProducts && Array.isArray(dbProducts)) {
           lowStockProducts = filterActiveProducts(dbProducts).slice(0, 10)
         }
