@@ -65,22 +65,22 @@ const CouponTable = ({ coupons, activeFilter, searchQuery }) => {
           <table className="w-full text-left">
             <thead>
               <tr className="bg-[#FAF8F5] border-b border-[#E5E2DC]">
-                <th className="px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 sm:px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   CODE
                 </th>
-                <th className="px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 sm:px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   DISCOUNT
                 </th>
-                <th className="px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 sm:px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   STATUS
                 </th>
-                <th className="px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 sm:px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   USAGE & REMAINING CLAIMS
                 </th>
-                <th className="px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 sm:px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   CONDITIONS & RULES
                 </th>
-                <th className="px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider text-right">
+                <th className="px-4 sm:px-6 py-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider text-right whitespace-nowrap">
                   ACTIONS
                 </th>
               </tr>

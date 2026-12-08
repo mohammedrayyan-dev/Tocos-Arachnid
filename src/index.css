@@ -1,8 +1,23 @@
-@import url('https://googleapis.com');
 @import "tailwindcss";
 
 @theme {
   --font-hanken: "Hanken Grotesk", sans-serif;
   --font-libre: "Libre Caslon Text", sans-serif;
   --font-sand: "Quicksand", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  summary {
+    touch-action: manipulation;
+  }
 }

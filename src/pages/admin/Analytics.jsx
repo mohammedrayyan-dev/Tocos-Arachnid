@@ -200,7 +200,7 @@ const Analytics = () => {
     <div className="flex flex-row w-full min-h-screen bg-[#FCF9F8]">
       <AdminSidebar currentPage="Analytics" />
 
-      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-24 sm:pt-28 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
+      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-20 sm:pt-22 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-6 border-b border-[#E5E2DC]">
           <div>
@@ -215,7 +215,7 @@ const Analytics = () => {
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <button
               onClick={() => toast.info('Filtering analytics for Live Activity')}
-              className="px-4 py-2.5 bg-[#FAF8F5] border border-[#E5E2DC] text-[#1C1B1B] rounded-md font-hanken text-xs font-bold flex items-center gap-2 cursor-pointer shadow-2xs hover:bg-gray-100"
+              className="flex-1 sm:flex-initial justify-center px-4 py-2.5 bg-[#FAF8F5] border border-[#E5E2DC] text-[#1C1B1B] rounded-md font-hanken text-xs font-bold flex items-center gap-2 cursor-pointer shadow-2xs hover:bg-gray-100 whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5 text-[#163422]" />
               <span>Live Activity</span>
@@ -223,7 +223,7 @@ const Analytics = () => {
 
             <button
               onClick={() => toast.success('Exported analytics report!')}
-              className="px-4 py-2.5 bg-[#163422] hover:bg-[#0D2316] text-white rounded-md font-hanken text-xs font-bold flex items-center gap-2 cursor-pointer shadow-xs"
+              className="flex-1 sm:flex-initial justify-center px-4 py-2.5 bg-[#163422] hover:bg-[#0D2316] text-white rounded-md font-hanken text-xs font-bold flex items-center gap-2 cursor-pointer shadow-xs whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export Report</span>

@@ -22,14 +22,14 @@ const Footer = () => {
 
     return (
         <>
-            <footer className="bg-[#142E1F] text-white py-12 lg:py-16 font-hanken w-full">
+            <footer className="bg-[#142E1F] text-white py-10 sm:py-12 lg:py-16 font-hanken w-full">
                 <Container>
-                    {/* Perfectly Centered Flex Row of 4 Column Boxes */}
-                    <div className="flex flex-col sm:flex-row flex-wrap items-start justify-center gap-10 sm:gap-12 lg:gap-16 max-w-275 mx-auto">
+                    {/* Balanced Responsive Footer Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 max-w-275 mx-auto items-start">
 
                         {/* Column 1: Store Brand & Bio */}
-                        <div className="flex flex-col gap-4 max-w-70">
-                            <h1 className="text-[#D8F3DC] text-3xl font-libre font-bold tracking-tight">
+                        <div className="flex flex-col gap-3 sm:gap-4 max-w-full sm:max-w-70">
+                            <h1 className="text-[#D8F3DC] text-2xl sm:text-3xl font-libre font-bold tracking-tight">
                                 {settings.storeName || "Toco's Arachnid"}
                             </h1>
                             <p className="text-white/80 text-xs sm:text-sm font-hanken leading-relaxed">
@@ -38,16 +38,16 @@ const Footer = () => {
                         </div>
 
                         {/* Column 2: Quick Links */}
-                        <div className="flex flex-col gap-4 min-w-32.5">
+                        <div className="flex flex-col gap-3 sm:gap-4">
                             <h2 className="text-[#FFDDB9] text-base font-semibold font-hanken">
                                 Quick Links
                             </h2>
-                            <div className="flex flex-col gap-3">
+                            <div className="flex flex-col gap-2.5 sm:gap-3">
                                 {QuickLinks.map((l, idx) => (
                                     <Link
                                         key={idx}
                                         to={l.path}
-                                        className="text-white/80 hover:text-white text-xs sm:text-sm font-hanken transition whitespace-nowrap"
+                                        className="text-white/80 hover:text-white text-xs sm:text-sm font-hanken transition py-0.5"
                                     >
                                         {l.name}
                                     </Link>
@@ -56,26 +56,26 @@ const Footer = () => {
                         </div>
 
                         {/* Column 3: Support */}
-                        <div className="flex flex-col gap-4 min-w-32.5">
+                        <div className="flex flex-col gap-3 sm:gap-4">
                             <h2 className="text-[#FFDDB9] text-base font-semibold font-hanken">
                                 Support
                             </h2>
-                            <div className="flex flex-col gap-3">
+                            <div className="flex flex-col gap-2.5 sm:gap-3">
                                 <button
                                     onClick={() => setShowTermsModal(true)}
-                                    className="text-white/80 hover:text-white text-xs sm:text-sm font-hanken text-left hover:underline cursor-pointer transition whitespace-nowrap"
+                                    className="text-white/80 hover:text-white text-xs sm:text-sm font-hanken text-left hover:underline cursor-pointer transition py-0.5"
                                 >
                                     Terms & Conditions
                                 </button>
                                 <button
                                     onClick={() => setShowPrivacyModal(true)}
-                                    className="text-white/80 hover:text-white text-xs sm:text-sm font-hanken text-left hover:underline cursor-pointer transition whitespace-nowrap"
+                                    className="text-white/80 hover:text-white text-xs sm:text-sm font-hanken text-left hover:underline cursor-pointer transition py-0.5"
                                 >
                                     Privacy Policy
                                 </button>
                                 <Link
                                     to="/care-guides"
-                                    className="text-white/80 hover:text-white text-xs sm:text-sm font-hanken transition whitespace-nowrap"
+                                    className="text-white/80 hover:text-white text-xs sm:text-sm font-hanken transition py-0.5"
                                 >
                                     Care Guides
                                 </Link>
@@ -83,7 +83,7 @@ const Footer = () => {
                         </div>
 
                         {/* Column 4: Contact Us */}
-                        <div className="flex flex-col gap-3 max-w-60">
+                        <div className="flex flex-col gap-3 w-full sm:max-w-60">
                             <h2 className="text-[#FFDDB9] text-base font-semibold font-hanken">
                                 Contact Us
                             </h2>

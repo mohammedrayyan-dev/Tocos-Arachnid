@@ -106,15 +106,15 @@ const OrdersTable = ({ orders, onSelectOrder, selectedOrderId, onOrdersUpdated, 
   return (
     <div className="bg-white border border-[#E5E2DC] rounded-xl overflow-hidden shadow-xs font-hanken">
       {/* Header Bar */}
-      <div className="bg-white px-6 py-4 border-b border-[#E5E2DC] flex items-center justify-between">
-        <h2 className="text-2xl font-libre font-bold text-[#163422]">
+      <div className="bg-white px-4 sm:px-6 py-4 border-b border-[#E5E2DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 className="text-xl sm:text-2xl font-libre font-bold text-[#163422]">
           Orders List ({ordersList.length})
         </h2>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
           <button 
             onClick={() => toast.info('Filter options loaded')}
-            className="px-4 py-2 bg-white border border-[#E5E2DC] text-[#1C1B1B] rounded-md font-hanken text-xs font-semibold hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer shadow-2xs"
+            className="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2 bg-white border border-[#E5E2DC] text-[#1C1B1B] rounded-md font-hanken text-xs font-semibold hover:bg-gray-50 flex items-center gap-1.5 cursor-pointer shadow-2xs"
           >
             <Filter className="w-3.5 h-3.5 text-[#6E756F]" />
             <span>Filter</span>
@@ -122,7 +122,7 @@ const OrdersTable = ({ orders, onSelectOrder, selectedOrderId, onOrdersUpdated, 
 
           <button 
             onClick={handleExportCSV}
-            className="px-4 py-2 bg-[#163422] hover:bg-[#0D2316] text-white rounded-md font-hanken text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-xs"
+            className="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2 bg-[#163422] hover:bg-[#0D2316] text-white rounded-md font-hanken text-xs font-bold flex items-center gap-1.5 cursor-pointer transition shadow-xs whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5 text-white" />
             <span>Export CSV</span>

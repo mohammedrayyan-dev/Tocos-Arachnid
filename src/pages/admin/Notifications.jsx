@@ -344,7 +344,7 @@ const Notifications = () => {
     <div className="flex flex-row w-full min-h-screen bg-[#FCF9F8]">
       <AdminSidebar currentPage="Notifications" />
 
-      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-24 sm:pt-28 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
+      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-20 sm:pt-22 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
         
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-6 border-b border-[#E5E2DC]">

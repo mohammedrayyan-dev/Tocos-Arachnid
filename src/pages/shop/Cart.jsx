@@ -320,7 +320,7 @@ const Cart = () => {
                                 key={stName}
                                 type="button"
                                 onClick={() => setDeliveryState(stName)}
-                                className={`text-xs px-3 py-1.5 rounded-full border transition cursor-pointer font-bold flex items-center gap-1.5 ${
+                                className={`text-xs px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full border transition cursor-pointer font-bold flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-left ${
                                     isSelected
                                         ? 'bg-[#163422] text-white border-[#163422] shadow-2xs'
                                         : 'bg-[#FAF8F5] text-[#163422] border-[#C2C8C0] hover:border-[#163422] hover:bg-white'
@@ -382,13 +382,13 @@ const Cart = () => {
                     <button
                         type="button"
                         onClick={() => setShippingMethod('standard')}
-                        className={`p-3 rounded-md text-left transition cursor-pointer border flex items-center justify-between ${
+                        className={`p-3 rounded-md text-left transition cursor-pointer border flex items-center justify-between gap-3 ${
                             shippingMethod === 'standard'
                                 ? 'border-2 border-[#163422] bg-white shadow-xs'
                                 : 'border-[#E5E2DC] bg-[#FAF8F5] hover:bg-white'
                         }`}
                     >
-                        <div>
+                        <div className="min-w-0">
                             <p className="font-bold text-xs text-[#163422]">
                                 Standard Shipping
                             </p>
@@ -396,8 +396,8 @@ const Cart = () => {
                                 {currentStateName ? `${currentStateName} • ` : ''}{currentStandardEta} • Standard Packaging
                             </p>
                         </div>
-                        <div className="flex items-center gap-2">
-                            <span className="font-bold text-xs text-[#163422]">
+                        <div className="flex items-center gap-2 shrink-0">
+                            <span className="font-bold text-xs text-[#163422] whitespace-nowrap">
                                 {isFreeShipping ? 'FREE' : `+ ₹${currentStandardFee}`}
                             </span>
                             {shippingMethod === 'standard' && <Check className="w-4 h-4 text-[#163422]" />}
@@ -408,13 +408,13 @@ const Cart = () => {
                     <button
                         type="button"
                         onClick={() => setShippingMethod('express')}
-                        className={`p-3 rounded-md text-left transition cursor-pointer border flex items-center justify-between ${
+                        className={`p-3 rounded-md text-left transition cursor-pointer border flex items-center justify-between gap-3 ${
                             shippingMethod === 'express'
                                 ? 'border-2 border-[#163422] bg-white shadow-xs'
                                 : 'border-[#E5E2DC] bg-[#FAF8F5] hover:bg-white'
                         }`}
                     >
-                        <div>
+                        <div className="min-w-0">
                             <p className="font-bold text-xs text-[#163422]">
                                 Express Climate Shipping
                             </p>
@@ -422,8 +422,8 @@ const Cart = () => {
                                 {currentStateName ? `${currentStateName} • ` : ''}72-Hr Heat Pack • Live Arrival Guarantee
                             </p>
                         </div>
-                        <div className="flex items-center gap-2">
-                            <span className="font-bold text-xs text-[#163422]">
+                        <div className="flex items-center gap-2 shrink-0">
+                            <span className="font-bold text-xs text-[#163422] whitespace-nowrap">
                                 {isFreeShipping ? 'FREE' : `+ ₹${currentExpressFee}`}
                             </span>
                             {shippingMethod === 'express' && <Check className="w-4 h-4 text-[#163422]" />}
@@ -532,14 +532,14 @@ const Cart = () => {
                                     <div className="flex items-center gap-1">
                                         <button
                                             onClick={() => updateQuantity(i.id, i.quantity - 1)}
-                                            className="w-6.5 h-6.5 sm:w-7 sm:h-7 border border-[#C2C8C0] bg-[#FAF8F5] text-[#1C1B1B] font-bold text-xs sm:text-sm flex items-center justify-center rounded-md hover:bg-[#E5E2DC] transition cursor-pointer shrink-0"
+                                            className="w-8 h-8 border border-[#C2C8C0] bg-[#FAF8F5] text-[#1C1B1B] font-bold text-sm flex items-center justify-center rounded-md hover:bg-[#E5E2DC] transition cursor-pointer shrink-0"
                                             title="Decrease Quantity"
                                         >
                                             -
                                         </button>
                                         <button
                                             onClick={() => updateQuantity(i.id, i.quantity + 1)}
-                                            className="w-6.5 h-6.5 sm:w-7 sm:h-7 border border-[#C2C8C0] bg-[#FAF8F5] text-[#1C1B1B] font-bold text-xs sm:text-sm flex items-center justify-center rounded-md hover:bg-[#E5E2DC] transition cursor-pointer shrink-0"
+                                            className="w-8 h-8 border border-[#C2C8C0] bg-[#FAF8F5] text-[#1C1B1B] font-bold text-sm flex items-center justify-center rounded-md hover:bg-[#E5E2DC] transition cursor-pointer shrink-0"
                                             title="Increase Quantity"
                                         >
                                             +

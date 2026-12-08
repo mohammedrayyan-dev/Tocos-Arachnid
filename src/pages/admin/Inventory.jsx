@@ -30,7 +30,7 @@ const Inventory = () => {
       <AdminSidebar currentPage="Inventory" />
 
       {/* Main Content Area */}
-      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-24 sm:pt-28 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
+      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-20 sm:pt-22 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
         {/* Page Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 mb-8 pb-6 border-b border-[#E5E2DC]">
           <div>
@@ -42,7 +42,7 @@ const Inventory = () => {
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <button
               onClick={handleExportCSV}
-              className="px-4 py-2.5 bg-white border border-[#E5E2DC] text-[#1C1B1B] rounded-md hover:bg-gray-50 font-hanken text-xs font-bold flex items-center gap-2 cursor-pointer transition shadow-2xs"
+              className="flex-1 sm:flex-initial justify-center px-4 py-2.5 bg-white border border-[#E5E2DC] text-[#1C1B1B] rounded-md hover:bg-gray-50 font-hanken text-xs font-bold flex items-center gap-2 cursor-pointer transition shadow-2xs whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5 text-[#1C1B1B]" />
               <span>Export CSV</span>
@@ -50,7 +50,7 @@ const Inventory = () => {
 
             <button
               onClick={handleAddNewStock}
-              className="px-4 py-2.5 bg-[#163422] hover:bg-[#0D2316] text-white rounded-md font-hanken text-xs font-bold flex items-center gap-2 cursor-pointer transition shadow-xs"
+              className="flex-1 sm:flex-initial justify-center px-4 py-2.5 bg-[#163422] hover:bg-[#0D2316] text-white rounded-md font-hanken text-xs font-bold flex items-center gap-2 cursor-pointer transition shadow-xs whitespace-nowrap"
             >
               <Plus className="w-4 h-4 text-white" />
               <span>Add New Stock</span>

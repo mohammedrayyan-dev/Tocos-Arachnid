@@ -163,15 +163,26 @@ const Navbar = () => {
         return () => clearTimeout(timeout)
     }, [searchTerm])
 
+    useEffect(() => {
+        if (mobileMenuOpen) {
+            document.body.style.overflow = "hidden"
+        } else {
+            document.body.style.overflow = ""
+        }
+        return () => {
+            document.body.style.overflow = ""
+        }
+    }, [mobileMenuOpen])
+
     return (
-        <div className="bg-[#FCF9F8] py-3 lg:py-4 relative z-50 border-b border-[#E5E2DC]">
-            <Container className="relative z-40">
-                <div className="flex flex-row items-center justify-between gap-3 lg:gap-6 w-full relative z-40">
+        <div className="bg-[#FCF9F8] min-h-16 py-2.5 lg:py-4 relative z-50 border-b border-[#E5E2DC] flex items-center">
+            <Container className="relative z-40 w-full">
+                <div className="flex flex-row items-center justify-between gap-2 sm:gap-3 lg:gap-6 w-full relative z-40">
 
                     {/* Mobile Hamburger Toggle Button (Left side on mobile/tablet) */}
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="lg:hidden p-2 rounded-lg text-[#163422] hover:bg-black/5 cursor-pointer shrink-0 z-10"
+                        className="lg:hidden min-w-10 min-h-10 flex items-center justify-center rounded-lg text-[#163422] hover:bg-black/5 cursor-pointer shrink-0 z-10 -ml-1.5"
                         aria-label="Toggle Navigation Menu"
                     >
                         {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -180,10 +191,10 @@ const Navbar = () => {
                     {/* Brand Logo & Name (Centered on mobile/tablet, Left-aligned on desktop) */}
                     <Link
                         to="/"
-                        className="flex flex-row items-center gap-2 sm:gap-3 shrink-0 absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 z-10"
+                        className="flex flex-row items-center gap-1.5 sm:gap-3 min-w-0 max-w-[48vw] sm:max-w-none shrink-0 absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 z-10"
                     >
-                        <img src={TocoLogo} alt="Toco Logo" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
-                        <h1 className="text-lg sm:text-xl font-sand font-bold text-[#003710] whitespace-nowrap">
+                        <img src={TocoLogo} alt="Toco Logo" className="w-5 h-5 sm:w-7 sm:h-7 object-contain shrink-0" />
+                        <h1 className="text-sm sm:text-xl font-sand font-bold text-[#003710] truncate whitespace-nowrap">
                             {settings?.storeName || "Toco's Arachnid"}
                         </h1>
                     </Link>
@@ -413,8 +424,14 @@ const Navbar = () => {
 
             {/* Mobile Navigation Drawer */}
             {mobileMenuOpen && (
-                <div className="lg:hidden fixed inset-0 top-15 bg-black/60 z-50 backdrop-blur-xs flex flex-col animate-in fade-in duration-200">
-                    <div className="bg-white w-full max-h-[85vh] overflow-y-auto p-5 shadow-2xl flex flex-col gap-4 font-hanken">
+                <div
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="lg:hidden fixed inset-0 top-16 bg-black/60 z-50 backdrop-blur-xs flex flex-col animate-in fade-in duration-200"
+                >
+                    <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="bg-white w-full max-h-[calc(100dvh-4rem)] overflow-y-auto p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl flex flex-col gap-4 font-hanken"
+                    >
 
                         {/* Mobile Search Input */}
                         <div className="relative w-full mb-2">
@@ -518,13 +535,13 @@ const Navbar = () => {
                                                         <p className="text-xs font-bold uppercase tracking-wider text-[#785832]">
                                                             {opt.label}
                                                         </p>
-                                                        <div className="pl-2 space-y-1">
+                                                        <div className="pl-2 space-y-0.5">
                                                             {opt.subOptions.map((sub, idx) => (
                                                                 <Link
                                                                     key={idx}
                                                                     to={`/${toSlug(opt.label)}/${toSlug(sub)}`}
                                                                     onClick={() => setMobileMenuOpen(false)}
-                                                                    className="block text-sm text-[#424843] py-1 hover:text-[#163422]"
+                                                                    className="min-h-10 flex items-center text-sm text-[#424843] py-1.5 hover:text-[#163422]"
                                                                 >
                                                                     {sub}
                                                                 </Link>

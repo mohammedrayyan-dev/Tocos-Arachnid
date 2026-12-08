@@ -31,10 +31,10 @@ const FilterBar = ({ selected = {}, onSelect, filters = DEFAULT_FILTER_CONFIG })
   const activeFilters = filters || DEFAULT_FILTER_CONFIG
 
   return (
-    <div className="bg-[#F4F2EE] border border-[#E3E0DA] rounded-md p-5 lg:p-6 mb-8 w-full shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-6">
+    <div className="bg-[#F4F2EE] border border-[#E3E0DA] rounded-md p-4 sm:p-5 lg:p-6 mb-6 sm:mb-8 w-full shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 sm:gap-5">
       
       {/* Left Filter Options */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap items-center gap-4 lg:gap-6 w-full lg:w-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap items-center gap-3 sm:gap-4 lg:gap-6 w-full lg:w-auto">
         {activeFilters.map((f) => (
           <div key={f.key} className="flex flex-col gap-1.5 w-full sm:w-auto min-w-0">
             <label className="font-hanken text-[10px] font-bold text-[#6E756F] uppercase tracking-[0.18em]">
@@ -62,7 +62,7 @@ const FilterBar = ({ selected = {}, onSelect, filters = DEFAULT_FILTER_CONFIG })
       </div>
 
       {/* Right Sort By Option */}
-      <div className="flex flex-col gap-1.5 min-w-[150px] md:ml-auto">
+      <div className="flex flex-col gap-1.5 w-full md:w-auto md:min-w-[170px] md:ml-auto">
         <label className="font-hanken text-[10px] font-bold text-[#6E756F] uppercase tracking-[0.18em]">
           {sortConfig.label}
         </label>

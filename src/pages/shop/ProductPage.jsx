@@ -266,7 +266,7 @@ const ProductPage = () => {
                     onClick={handlePrevImage}
                     aria-label="Previous Image"
                     title="Previous Image"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/85 hover:bg-white text-[#163422] shadow-md flex items-center justify-center transition-all opacity-80 hover:opacity-100 cursor-pointer z-10 hover:scale-105"
+                    className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white text-[#163422] shadow-md flex items-center justify-center transition-all opacity-95 hover:opacity-100 cursor-pointer z-10 hover:scale-105"
                   >
                     <ChevronLeft className="w-5 h-5 text-[#163422]" />
                   </button>
@@ -275,7 +275,7 @@ const ProductPage = () => {
                     onClick={handleNextImage}
                     aria-label="Next Image"
                     title="Next Image"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/85 hover:bg-white text-[#163422] shadow-md flex items-center justify-center transition-all opacity-80 hover:opacity-100 cursor-pointer z-10 hover:scale-105"
+                    className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-white text-[#163422] shadow-md flex items-center justify-center transition-all opacity-95 hover:opacity-100 cursor-pointer z-10 hover:scale-105"
                   >
                     <ChevronRight className="w-5 h-5 text-[#163422]" />
                   </button>
@@ -355,7 +355,7 @@ const ProductPage = () => {
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {offers.map((o, idx) => (
-                  <div key={idx} className="bg-white border border-[#E5E2DC] p-2.5 rounded-none flex flex-col justify-between min-h-22.5">
+                  <div key={idx} className="bg-white border border-[#E5E2DC] p-2.5 sm:p-3 rounded-none flex flex-col justify-between sm:min-h-22.5">
                     <div>
                       <img src={o.img} alt="" className="w-4 h-4 object-contain" />
                       <h3 className="font-hanken font-bold text-xs text-[#1C1B1B] mt-1.5">
@@ -388,7 +388,7 @@ const ProductPage = () => {
                       <div
                         key={sz.id}
                         onClick={() => setSelectedSize(sz)}
-                        className={`flex items-center justify-between px-3 py-2 rounded-sm border cursor-pointer select-none transition ${
+                        className={`flex items-center justify-between px-3 py-2.5 min-h-11 rounded-sm border cursor-pointer select-none transition ${
                           isSelected
                             ? 'border-[#163422] bg-[#F4F6F4]'
                             : 'border-[#E5E2DC] bg-white hover:border-[#163422]/50'
@@ -413,14 +413,14 @@ const ProductPage = () => {
             )}
 
             {/* Quantity Stepper & Add to Cart & BUY NOW */}
-            <div className="flex flex-col gap-2 mt-0.5">
+            <div className="flex flex-col gap-2.5 mt-0.5">
               <div className="flex items-center gap-2">
                 {/* Stepper */}
-                <div className="flex items-center justify-between border border-[#163422] px-3 py-2 rounded-none bg-white w-24">
+                <div className="flex items-center justify-between border border-[#163422] px-3 h-11 rounded-none bg-white w-28 shrink-0">
                   <button
                     disabled={!in_stock}
                     onClick={() => setQty(Math.max(1, qty - 1))}
-                    className="text-[#1C1B1B] font-bold text-sm hover:opacity-75 cursor-pointer disabled:opacity-40"
+                    className="w-7 h-7 flex items-center justify-center text-[#1C1B1B] font-bold text-sm hover:opacity-75 cursor-pointer disabled:opacity-40"
                   >
                     -
                   </button>
@@ -430,7 +430,7 @@ const ProductPage = () => {
                   <button
                     disabled={!in_stock}
                     onClick={() => setQty(qty + 1)}
-                    className="text-[#1C1B1B] font-bold text-sm hover:opacity-75 cursor-pointer disabled:opacity-40"
+                    className="w-7 h-7 flex items-center justify-center text-[#1C1B1B] font-bold text-sm hover:opacity-75 cursor-pointer disabled:opacity-40"
                   >
                     +
                   </button>
@@ -440,7 +440,7 @@ const ProductPage = () => {
                 <button
                   onClick={handleAddToCart}
                   disabled={!in_stock}
-                  className="flex-1 py-2 px-4 bg-white border border-[#163422] text-[#163422] font-hanken font-bold text-xs rounded-none hover:bg-[#163422] hover:text-white transition cursor-pointer text-center uppercase tracking-wider disabled:opacity-50"
+                  className="flex-1 h-11 px-4 bg-white border border-[#163422] text-[#163422] font-hanken font-bold text-xs rounded-none hover:bg-[#163422] hover:text-white transition cursor-pointer text-center uppercase tracking-wider disabled:opacity-50"
                 >
                   Add to Cart
                 </button>
@@ -450,7 +450,7 @@ const ProductPage = () => {
               <button
                 onClick={handleBuyNow}
                 disabled={!in_stock}
-                className="w-full py-3 px-4 bg-[#163422] hover:bg-[#0D2316] text-white font-hanken font-bold text-xs tracking-widest uppercase rounded-none transition cursor-pointer text-center shadow-2xs disabled:opacity-50"
+                className="w-full h-11 px-4 bg-[#163422] hover:bg-[#0D2316] text-white font-hanken font-bold text-xs tracking-widest uppercase rounded-none transition cursor-pointer text-center shadow-2xs disabled:opacity-50"
               >
                 {in_stock ? "BUY NOW" : "SOLD OUT"}
               </button>

@@ -25,15 +25,15 @@ const ProductFilterBar = ({ onFilterChange, onSortChange, onTemperamentChange })
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 font-hanken text-xs">
+    <div className="flex flex-wrap items-center justify-between gap-3 font-hanken text-xs w-full">
       {/* Filter Tabs Group */}
-      <div className="bg-[#FAF8F5] border border-[#E5E2DC] rounded-lg p-1 flex items-center gap-1 shadow-2xs">
+      <div className="bg-[#FAF8F5] border border-[#E5E2DC] rounded-lg p-1 flex items-center gap-1 shadow-2xs w-full sm:w-auto overflow-x-auto">
         {filters.map((filter) => (
           <button
             key={filter}
             type="button"
             onClick={() => handleFilterClick(filter)}
-            className={`px-4 py-1.5 rounded-md transition font-semibold cursor-pointer whitespace-nowrap ${
+            className={`flex-1 sm:flex-initial px-3.5 sm:px-4 py-1.5 rounded-md transition font-semibold cursor-pointer whitespace-nowrap text-center ${
               activeFilter === filter
                 ? 'bg-white text-[#163422] shadow-2xs font-bold'
                 : 'text-[#6E756F] hover:text-[#1C1B1B]'
@@ -45,13 +45,13 @@ const ProductFilterBar = ({ onFilterChange, onSortChange, onTemperamentChange })
       </div>
 
       {/* Temperament & Sort Dropdowns */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        <div className="relative">
+      <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+        <div className="relative flex-1 sm:flex-initial min-w-[140px]">
           <select
             value={temperament}
             onChange={handleTemperamentChange}
             aria-label="Filter by Temperament"
-            className="bg-white border border-[#E5E2DC] hover:border-[#163422] rounded-md pl-3.5 pr-8 py-2 font-semibold text-[#1C1B1B] focus:outline-none cursor-pointer shadow-2xs appearance-none"
+            className="w-full bg-white border border-[#E5E2DC] hover:border-[#163422] rounded-md pl-3.5 pr-8 py-2 font-semibold text-[#1C1B1B] focus:outline-none cursor-pointer shadow-2xs appearance-none"
           >
             {temperaments.map((temp) => (
               <option key={temp} value={temp}>
@@ -64,11 +64,11 @@ const ProductFilterBar = ({ onFilterChange, onSortChange, onTemperamentChange })
           </svg>
         </div>
 
-        <div className="relative">
+        <div className="relative flex-1 sm:flex-initial min-w-[140px]">
           <select
             value={sortBy}
             onChange={handleSortChange}
-            className="bg-white border border-[#E5E2DC] hover:border-[#163422] rounded-md pl-9 pr-8 py-2 font-semibold text-[#1C1B1B] focus:outline-none cursor-pointer shadow-2xs appearance-none"
+            className="w-full bg-white border border-[#E5E2DC] hover:border-[#163422] rounded-md pl-9 pr-8 py-2 font-semibold text-[#1C1B1B] focus:outline-none cursor-pointer shadow-2xs appearance-none"
           >
             <option value="Price">Sort by: Price</option>
             <option value="Newest">Sort by: Newest</option>

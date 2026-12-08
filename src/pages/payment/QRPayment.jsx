@@ -294,19 +294,19 @@ const QRPayment = () => {
                             </p>
 
                             <div className="flex flex-col gap-3">
-                                <div className="flex justify-between items-center py-2.5 border-b border-[#E3E0DA]">
-                                    <span className="font-hanken text-sm text-[#525B54]">Recipient</span>
-                                    <span className="font-hanken text-sm font-medium text-[#163422]">{orderData.recipient}</span>
+                                <div className="flex justify-between items-center gap-3 py-2.5 border-b border-[#E3E0DA] min-w-0">
+                                    <span className="font-hanken text-xs sm:text-sm text-[#525B54] shrink-0">Recipient</span>
+                                    <span className="font-hanken text-xs sm:text-sm font-medium text-[#163422] truncate text-right">{orderData.recipient}</span>
                                 </div>
 
-                                <div className="flex justify-between items-center py-2.5 border-b border-[#E3E0DA]">
-                                    <span className="font-hanken text-sm text-[#525B54]">Order ID</span>
-                                    <span className="font-hanken text-sm font-medium text-[#163422]">{orderData.orderId}</span>
+                                <div className="flex justify-between items-center gap-3 py-2.5 border-b border-[#E3E0DA] min-w-0">
+                                    <span className="font-hanken text-xs sm:text-sm text-[#525B54] shrink-0">Order ID</span>
+                                    <span className="font-hanken text-xs sm:text-sm font-medium text-[#163422] truncate text-right">{orderData.orderId}</span>
                                 </div>
 
-                                <div className="flex justify-between items-center pt-3">
-                                    <span className="font-hanken text-sm text-[#525B54]">Total Amount</span>
-                                    <span className="font-libre text-2xl font-bold text-[#163422]">{displayTotalAmount}</span>
+                                <div className="flex justify-between items-center gap-3 pt-3">
+                                    <span className="font-hanken text-xs sm:text-sm text-[#525B54] shrink-0">Total Amount</span>
+                                    <span className="font-libre text-xl sm:text-2xl font-bold text-[#163422] whitespace-nowrap">{displayTotalAmount}</span>
                                 </div>
                             </div>
                         </div>
@@ -340,7 +340,7 @@ const QRPayment = () => {
                             {/* QR Frame with L-shaped corner brackets & dynamic blur on expire */}
                             <div 
                                 onClick={handlePaymentSuccess}
-                                className={`relative p-6 bg-white flex items-center justify-center my-2 transition-all duration-500 select-none ${
+                                className={`relative p-4 sm:p-6 bg-white flex items-center justify-center my-2 transition-all duration-500 select-none ${
                                     isExpired ? 'blur-[7px] opacity-40 pointer-events-none' : 'cursor-pointer'
                                 }`}
                                 title={isExpired ? "QR Expired" : "Click to simulate payment completion"}

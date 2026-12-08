@@ -15,7 +15,7 @@ const AdminDashboard = () => {
       <AdminSidebar currentPage="Dashboard" />
 
       {/* Main Admin Dashboard Content Area */}
-      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-24 sm:pt-28 lg:pt-10 bg-[#FCF9F8] w-full min-w-0">
+      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-20 sm:pt-22 lg:pt-10 bg-[#FCF9F8] w-full min-w-0">
         <DashboardHeader />
         <StatsCards />
         

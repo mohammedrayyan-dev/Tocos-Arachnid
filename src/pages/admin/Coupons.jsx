@@ -90,14 +90,14 @@ const Coupons = () => {
       <AdminSidebar currentPage="Coupons" />
 
       {/* Main Content Area */}
-      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-24 sm:pt-28 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
+      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-20 sm:pt-22 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-6 border-b border-[#E5E2DC]">
           <div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-libre font-bold text-[#163422] tracking-tight">
               Coupon Management
             </h1>
-            <p className="font-hanken text-xs font-semibold text-[#525B54] mt-1.5 flex items-center gap-3">
+            <p className="font-hanken text-xs font-semibold text-[#525B54] mt-1.5 flex flex-wrap items-center gap-2 sm:gap-3">
               <span><strong className="text-[#163422]">{couponsList.filter(c => c.status === 'ACTIVE').length}</strong> Active</span>
               <span>•</span>
               <span><strong className="text-[#525B54]">{couponsList.filter(c => c.status === 'EXPIRED').length}</strong> Expired</span>
@@ -108,7 +108,7 @@ const Coupons = () => {
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-5 py-3 bg-[#163422] hover:bg-[#0D2316] text-white rounded-md font-hanken font-bold text-xs uppercase tracking-wider transition cursor-pointer shadow-xs"
+            className="w-full sm:w-auto px-5 py-3 bg-[#163422] hover:bg-[#0D2316] text-white rounded-md font-hanken font-bold text-xs uppercase tracking-wider transition cursor-pointer shadow-xs text-center whitespace-nowrap"
           >
             CREATE NEW COUPON
           </button>

@@ -139,7 +139,7 @@ const Settings = () => {
     <div className="flex flex-row w-full min-h-screen bg-[#FCF9F8]">
       <AdminSidebar currentPage="Settings" />
 
-      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-24 sm:pt-28 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
+      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-20 sm:pt-22 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-6 border-b border-[#E5E2DC]">
           <div>
@@ -188,7 +188,7 @@ const Settings = () => {
         </div>
 
         {/* Settings Form Body */}
-        <div className="bg-white border border-[#E5E2DC] rounded-xl p-6 sm:p-8 shadow-xs max-w-5xl font-hanken">
+        <div className="bg-white border border-[#E5E2DC] rounded-xl p-4 sm:p-6 lg:p-8 shadow-xs max-w-5xl font-hanken">
           <form onSubmit={handleSave} className="space-y-6">
             {activeTab === 'General' && (
               <div className="space-y-5">
@@ -464,14 +464,14 @@ const Settings = () => {
                     </div>
                   </div>
 
-                  <div className="border border-[#E5E2DC] rounded-xl overflow-hidden shadow-2xs bg-white max-h-96 overflow-y-auto">
+                  <div className="border border-[#E5E2DC] rounded-xl overflow-x-auto overflow-y-auto shadow-2xs bg-white max-h-96">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead className="bg-[#FAF8F5] border-b border-[#E5E2DC] text-[#6E756F] uppercase tracking-wider font-bold text-[10px] sticky top-0 z-10">
                         <tr>
-                          <th className="py-3 px-4">State / Territory</th>
-                          <th className="py-3 px-4">Standard Rate (₹)</th>
-                          <th className="py-3 px-4">Express Rate (₹)</th>
-                          <th className="py-3 px-4 text-right">Status</th>
+                          <th className="py-3 px-4 whitespace-nowrap">State / Territory</th>
+                          <th className="py-3 px-4 whitespace-nowrap">Standard Rate (₹)</th>
+                          <th className="py-3 px-4 whitespace-nowrap">Express Rate (₹)</th>
+                          <th className="py-3 px-4 text-right whitespace-nowrap">Status</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E5E2DC]">
@@ -483,7 +483,7 @@ const Settings = () => {
 
                           return (
                             <tr key={st} className="hover:bg-[#FAF8F5]/60 transition">
-                              <td className="py-2.5 px-4 font-bold text-[#163422]">
+                              <td className="py-2.5 px-4 font-bold text-[#163422] whitespace-nowrap">
                                 {st}
                               </td>
                               <td className="py-2 px-4">

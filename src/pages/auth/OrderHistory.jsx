@@ -419,7 +419,7 @@ const OrderHistory = () => {
       {/* Order Details Modal with 5-Step Timeline */}
       {showDetailsModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 font-hanken">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 border border-[#E5E2DC] shadow-2xl animate-in fade-in zoom-in duration-200">
+          <div className="bg-white rounded-xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 border border-[#E5E2DC] shadow-2xl animate-in fade-in zoom-in duration-200">
             <div className="flex justify-between items-center pb-4 border-b border-[#E5E2DC]">
               <div className="flex-1 min-w-0 pr-2">
                 <h3 className="font-libre text-xl font-bold text-[#163422]">

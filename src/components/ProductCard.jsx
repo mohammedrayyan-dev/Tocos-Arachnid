@@ -84,7 +84,7 @@ const ProductCard = ({ product, fromLabel }) => {
         )}
     </div>
 
-    <div className="w-full p-3 sm:p-4 flex flex-col justify-between flex-1 bg-white">
+    <div className="w-full p-2.5 sm:p-4 flex flex-col justify-between flex-1 bg-white">
         <div>
           <div className="flex flex-col lg:flex-row lg:justify-between items-start gap-1 lg:gap-2">
               <h2 className="text-[#1C1B1B] font-libre text-sm sm:text-base lg:text-lg font-bold leading-snug line-clamp-2">
@@ -125,11 +125,14 @@ const ProductCard = ({ product, fromLabel }) => {
 
           {in_stock && (
             <div 
-              className="flex items-center justify-between gap-2 pt-0.5"
+              className="flex items-center justify-between gap-1.5 sm:gap-2 pt-0.5"
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
             >
-              <span className="text-xs font-bold text-[#525B54]">Quantity</span>
-              <div className="flex items-center gap-1.5">
+              <span className="text-[11px] sm:text-xs font-bold text-[#525B54]">
+                <span className="sm:hidden">Qty</span>
+                <span className="hidden sm:inline">Quantity</span>
+              </span>
+              <div className="flex items-center gap-1 sm:gap-1.5">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -143,7 +146,7 @@ const ProductCard = ({ product, fromLabel }) => {
                 >
                   -
                 </button>
-                <span className="font-hanken font-bold text-xs sm:text-sm text-[#1C1B1B] px-1 min-w-6 text-center select-none">
+                <span className="font-hanken font-bold text-xs sm:text-sm text-[#1C1B1B] px-0.5 sm:px-1 min-w-5 sm:min-w-6 text-center select-none">
                   x{quantity}
                 </span>
                 <button
@@ -165,7 +168,7 @@ const ProductCard = ({ product, fromLabel }) => {
 
           <Button
             variant="outline"
-            className="font-bold w-full h-9 sm:h-10 cursor-pointer text-xs sm:text-sm disabled:opacity-50"
+            className="font-bold w-full h-9 sm:h-10 cursor-pointer text-[11px] sm:text-sm disabled:opacity-50 whitespace-nowrap"
             onClick={handleAddToCart}
             disabled={!in_stock}
           >

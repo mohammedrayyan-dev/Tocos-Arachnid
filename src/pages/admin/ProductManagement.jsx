@@ -137,7 +137,7 @@ const ProductManagement = () => {
       <AdminSidebar currentPage="Products" />
       
       {/* Main Content Area */}
-      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-24 sm:pt-28 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
+      <div className="ml-0 lg:ml-64 flex-1 p-4 sm:p-6 lg:p-10 pt-20 sm:pt-22 lg:pt-10 bg-[#FCF9F8] w-full min-w-0 font-hanken">
         {/* Page Header & Filter Controls Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 mb-6 pb-6 border-b border-[#E5E2DC]">
           <div>

@@ -126,10 +126,10 @@ const CreateCouponModal = ({ isOpen, onClose, onSave }) => {
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 sm:p-6">
-      <div className="bg-white w-full max-w-170 rounded-2xl shadow-2xl overflow-hidden border border-[#E5E2DC] flex flex-col max-h-[90vh] overflow-y-auto p-8 font-hanken animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-white w-full max-w-170 rounded-2xl shadow-2xl overflow-hidden border border-[#E5E2DC] flex flex-col max-h-[90dvh] overflow-y-auto p-5 sm:p-8 font-hanken animate-in fade-in zoom-in-95 duration-200">
         
         {/* Title */}
-        <h2 className="font-libre text-3xl md:text-4xl font-bold text-[#163422] mb-6">
+        <h2 className="font-libre text-2xl sm:text-3xl md:text-4xl font-bold text-[#163422] mb-5 sm:mb-6">
           Create New Coupon
         </h2>
 

@@ -122,14 +122,14 @@ const FeaturedAllPage = () => {
     }
 
     return (
-
+    <div className="bg-white py-6 min-h-screen">
     <Container>
 
-        <div className="flex flex-col gap-3 mt-8 mb-6 max-w-2xl">
-            <h1 className="font-libre font-bold text-[#163422] text-5xl">
+        <div className="flex flex-col gap-2 mt-4 mb-6 max-w-2xl">
+            <h1 className="font-libre font-bold text-[#163422] text-3xl sm:text-4xl lg:text-5xl">
                 {titleMap[featuredType] || "Featured Products"}
             </h1>
-            <p className="font-hanken text-lg text-[#424843]">
+            <p className="font-hanken text-sm sm:text-base lg:text-lg text-[#424843]">
                 Featured Products
             </p>
         </div>
@@ -149,7 +149,7 @@ const FeaturedAllPage = () => {
         )}
 
     </Container>
-
+    </div>
     )
 }
 

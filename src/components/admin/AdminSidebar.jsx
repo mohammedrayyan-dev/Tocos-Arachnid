@@ -118,6 +118,17 @@ const AdminSidebar = ({ currentPage }) => {
     setIsOpen(false)
   }
 
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isOpen])
+
   const handleLogout = async () => {
     try {
       if (signOut) {
@@ -166,7 +177,7 @@ const AdminSidebar = ({ currentPage }) => {
       )}
 
       {/* Main Sidebar (Desktop fixed & Mobile drawer) */}
-      <div className={`w-[256px] bg-[#FAF8F5] border-r border-[#E5E2DC] flex flex-col justify-between p-6 fixed top-0 bottom-0 left-0 h-screen overflow-y-auto z-40 transition-transform duration-300 ${
+      <div className={`w-[256px] bg-[#FAF8F5] border-r border-[#E5E2DC] flex flex-col justify-between p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] fixed top-0 bottom-0 left-0 h-dvh overflow-y-auto z-40 transition-transform duration-300 ${
         isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       }`}>
         <div className="flex flex-col gap-6">

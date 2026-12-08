@@ -287,22 +287,22 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl animate-in fade-in zoom-in-95 duration-200 font-hanken">
-        <div className="px-8 py-5 bg-[#FAF8F5] border-b border-[#E5E2DC] flex justify-between items-center sticky top-0 z-10">
+      <div className="bg-white rounded-xl w-full max-w-2xl max-h-[92dvh] overflow-y-auto shadow-2xl animate-in fade-in zoom-in-95 duration-200 font-hanken">
+        <div className="px-5 sm:px-8 py-4 sm:py-5 bg-[#FAF8F5] border-b border-[#E5E2DC] flex justify-between items-center sticky top-0 z-10">
           <div>
-            <h2 className="text-2xl font-libre font-bold text-[#163422]">
+            <h2 className="text-xl sm:text-2xl font-libre font-bold text-[#163422]">
               Add New Specimen
             </h2>
             <p className="text-xs text-[#6E756F] mt-0.5">
               Create a new live specimen with custom description and size-based pricing.
             </p>
           </div>
-          <button onClick={onClose} className="text-[#6E756F] hover:text-[#163422] cursor-pointer p-1 rounded-md hover:bg-gray-100">
+          <button onClick={onClose} className="text-[#6E756F] hover:text-[#163422] cursor-pointer p-1.5 rounded-md hover:bg-gray-100 shrink-0">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-8 space-y-5">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-5">
           {/* Scientific Name & Base Price */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -547,8 +547,8 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
             <div className="space-y-2.5 max-h-52 overflow-y-auto pr-1">
               {sizeVariants.map((variant, index) => (
                 <div key={variant.id} className="flex items-center gap-2 bg-[#FAF8F5] p-2.5 rounded-md border border-[#E5E2DC]">
-                  <div className="flex-1">
-                    <label className="block text-[9px] font-bold text-[#6E756F] uppercase mb-1">
+                  <div className="flex-1 min-w-0">
+                    <label className="block text-[9px] font-bold text-[#6E756F] uppercase mb-1 truncate">
                       Option / Size {index + 1}
                     </label>
                     <input
@@ -560,9 +560,9 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
                     />
                   </div>
 
-                  <div className="w-36">
-                    <label className="block text-[9px] font-bold text-[#6E756F] uppercase mb-1">
-                      Price for Size (₹)
+                  <div className="w-24 sm:w-36 shrink-0">
+                    <label className="block text-[9px] font-bold text-[#6E756F] uppercase mb-1 truncate">
+                      Price (₹)
                     </label>
                     <input
                       type="number"
