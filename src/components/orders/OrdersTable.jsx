@@ -142,19 +142,19 @@ const OrdersTable = ({ orders, onSelectOrder, selectedOrderId, onOrdersUpdated, 
           <table className="w-full text-left">
             <thead>
               <tr className="bg-[#FAF8F5] border-b border-[#E5E2DC]">
-                <th className="px-6 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 lg:px-5 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   ORDER ID
                 </th>
-                <th className="px-6 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 lg:px-5 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   CUSTOMER
                 </th>
-                <th className="px-6 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 lg:px-5 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   AMOUNT
                 </th>
-                <th className="px-6 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+                <th className="px-4 lg:px-5 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                   STATUS
                 </th>
-                <th className="px-6 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider text-right">
+                <th className="px-4 lg:px-5 py-3.5 font-hanken font-bold text-[10px] text-[#6E756F] uppercase tracking-wider text-right whitespace-nowrap">
                   ACTIONS
                 </th>
               </tr>
@@ -171,29 +171,29 @@ const OrdersTable = ({ orders, onSelectOrder, selectedOrderId, onOrdersUpdated, 
                     }`}
                   >
                     {/* Order ID */}
-                    <td className="px-6 py-4 font-hanken font-bold text-xs text-[#1C1B1B]">
+                    <td className="px-4 lg:px-5 py-4 font-hanken font-bold text-xs text-[#1C1B1B] whitespace-nowrap">
                       {order.id}
                     </td>
 
                     {/* Customer */}
-                    <td className="px-6 py-4">
+                    <td className="px-4 lg:px-5 py-4 whitespace-nowrap">
                       <div className="flex items-center gap-3">
                         <div className="w-7 h-7 rounded-full bg-[#FCECD9] text-[#785832] font-hanken font-bold text-[11px] flex items-center justify-center shrink-0">
                           {order.customerInitial || 'C'}
                         </div>
-                        <span className="font-hanken font-bold text-xs text-[#1C1B1B]">
+                        <span className="font-hanken font-bold text-xs text-[#1C1B1B] whitespace-nowrap">
                           {order.customer}
                         </span>
                       </div>
                     </td>
 
                     {/* Amount */}
-                    <td className="px-6 py-4 font-hanken font-bold text-xs text-[#1C1B1B]">
+                    <td className="px-4 lg:px-5 py-4 font-hanken font-bold text-xs text-[#1C1B1B] whitespace-nowrap">
                       {order.amount}
                     </td>
 
                     {/* Status Dropdown */}
-                    <td className="px-6 py-4" onClick={(e) => e.stopPropagation()}>
+                    <td className="px-4 lg:px-5 py-4 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                       <div className="relative inline-flex items-center gap-1">
                         <select
                           value={order.status === 'placed' ? 'Pending' : order.status}
@@ -212,7 +212,7 @@ const OrdersTable = ({ orders, onSelectOrder, selectedOrderId, onOrdersUpdated, 
                     </td>
 
                     {/* Actions */}
-                    <td className="px-6 py-4 text-right">
+                    <td className="px-4 lg:px-5 py-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-2">
                         <button 
                           onClick={(e) => handleOpenInvoice(order, e)}

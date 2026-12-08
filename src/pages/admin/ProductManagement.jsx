@@ -21,6 +21,7 @@ const mapProductToCard = (p) => {
     isFeatured: !!p.is_featured,
     isHidden: !!p.is_hidden,
     originTag: p.origin_tag || (p.sub_category?.toUpperCase().includes('OLD') ? 'OLD WORLD' : 'NEW WORLD'),
+    temperament: p.temperament || '',
     name: p.name,
     sub_category: p.sub_category || 'Terrestrial',
     category: p.category || 'Tarantulas',
@@ -36,6 +37,7 @@ const mapProductToCard = (p) => {
 
 const ProductManagement = () => {
   const [filter, setFilter] = useState('All')
+  const [temperamentFilter, setTemperamentFilter] = useState('Any')
   const [sortBy, setSortBy] = useState('Newest')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -93,8 +95,15 @@ const ProductManagement = () => {
     }
   }
 
-  // Filter products by tab selection
+  // Filter products by tab and temperament selection
   const filteredProducts = productsList.filter(p => {
+    const matchesTemperament =
+      !temperamentFilter ||
+      temperamentFilter === 'Any' ||
+      (p.temperament || '').toLowerCase() === temperamentFilter.toLowerCase()
+
+    if (!matchesTemperament) return false
+
     if (!filter || filter === 'All') return true
     const norm = filter.toLowerCase().trim()
     const tag = (p.originTag || '').toLowerCase()
@@ -143,6 +152,7 @@ const ProductManagement = () => {
           <div className="flex flex-wrap items-center gap-3">
             <ProductFilterBar 
               onFilterChange={setFilter}
+              onTemperamentChange={setTemperamentFilter}
               onSortChange={setSortBy}
             />
           </div>

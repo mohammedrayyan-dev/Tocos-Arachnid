@@ -38,6 +38,7 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
     category: 'Tarantulas',
     sub_category: 'Terrestrial',
     origin_tag: 'NEW WORLD',
+    temperament: 'Docile',
     price: '',
     stock: '10',
     description: '',
@@ -174,6 +175,7 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
         category: formData.category,
         sub_category: formData.sub_category,
         origin_tag: formData.origin_tag,
+        temperament: formData.temperament || 'Docile',
         price: basePriceNum,
         stock: finalStock,
         is_low_stock: finalStock < 5,
@@ -262,6 +264,7 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
         category: 'Tarantulas',
         sub_category: 'Terrestrial',
         origin_tag: 'NEW WORLD',
+        temperament: 'Docile',
         price: '',
         stock: '10',
         description: '',
@@ -366,8 +369,8 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
             />
           </div>
 
-          {/* Category, Origin & Initial Stock */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* Category, Origin, Specimen Type & Initial Stock */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-[10px] font-bold text-[#6E756F] uppercase tracking-wider mb-1.5">
                 CATEGORY
@@ -397,6 +400,22 @@ const AddSpecimenModal = ({ isOpen, onClose, onSpecimenAdded }) => {
               >
                 <option value="NEW WORLD">NEW WORLD</option>
                 <option value="OLD WORLD">OLD WORLD</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[10px] font-bold text-[#6E756F] uppercase tracking-wider mb-1.5">
+                TEMPERAMENT
+              </label>
+              <select
+                name="temperament"
+                value={formData.temperament}
+                onChange={handleChange}
+                className="w-full bg-white border border-[#E5E2DC] rounded-md px-3 py-2 text-xs font-semibold text-[#1C1B1B]"
+              >
+                <option value="Docile">Docile</option>
+                <option value="Skittish">Skittish</option>
+                <option value="Defensive">Defensive</option>
               </select>
             </div>
 

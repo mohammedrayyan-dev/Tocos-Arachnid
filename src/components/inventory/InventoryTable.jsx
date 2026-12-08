@@ -63,6 +63,7 @@ const InventoryTable = () => {
             species: p.name,
             commonName: p.common_name || p.name,
             category: p.sub_category || p.category || 'Terrestrial',
+            temperament: p.temperament || 'Docile',
             stockStatus: `${p.stock || 0} in Stock`,
             stockCount: p.stock || 0,
             isLowStock: (p.stock || 0) < 5,

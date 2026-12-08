@@ -81,19 +81,19 @@ const RecentOrdersActivity = () => {
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-[#E5E2DC] bg-[#FAF8F5]">
-              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                 ORDER ID
               </th>
-              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                 CUSTOMER
               </th>
-              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                 DETAILS
               </th>
-              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                 PRICE
               </th>
-              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider">
+              <th className="py-3 px-4 font-bold text-[10px] text-[#6E756F] uppercase tracking-wider whitespace-nowrap">
                 STATUS
               </th>
             </tr>
@@ -108,19 +108,19 @@ const RecentOrdersActivity = () => {
             ) : (
               recentOrders.map((order, idx) => (
               <tr key={idx} className="hover:bg-gray-50/80 transition">
-                <td className="py-3.5 px-4 font-bold text-xs text-[#163422]">
+                <td className="py-3.5 px-4 font-bold text-xs text-[#163422] whitespace-nowrap">
                   {order.orderId}
                 </td>
-                <td className="py-3.5 px-4 font-semibold text-xs text-[#1C1B1B]">
+                <td className="py-3.5 px-4 font-semibold text-xs text-[#1C1B1B] whitespace-nowrap">
                   {order.customer}
                 </td>
-                <td className="py-3.5 px-4 text-xs text-[#525B54] italic">
+                <td className="py-3.5 px-4 text-xs text-[#525B54] italic whitespace-nowrap">
                   {order.species}
                 </td>
-                <td className="py-3.5 px-4 font-libre font-bold text-xs text-[#163422]">
+                <td className="py-3.5 px-4 font-libre font-bold text-xs text-[#163422] whitespace-nowrap">
                   {order.price}
                 </td>
-                <td className="py-3.5 px-4">
+                <td className="py-3.5 px-4 whitespace-nowrap">
                   <span className={`inline-block px-3 py-0.5 rounded-full text-[10px] font-bold ${
                     order.status === 'Confirmed'
                       ? 'bg-[#FCECD9] text-[#785832] border border-[#F5D8B6]'

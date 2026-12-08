@@ -5,7 +5,7 @@ const DashboardHeader = () => {
   return (
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
       <div>
-        <h1 className="text-4xl lg:text-5xl font-libre font-bold text-[#163422] tracking-tight">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-libre font-bold text-[#163422] tracking-tight">
           Overview Dashboard
         </h1>
         <p className="text-sm font-hanken text-[#525B54] mt-1.5">

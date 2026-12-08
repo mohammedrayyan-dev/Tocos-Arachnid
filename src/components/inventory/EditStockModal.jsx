@@ -9,6 +9,7 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
   const [stockCount, setStockCount] = useState('')
   const [mrpPrice, setMrpPrice] = useState('')
   const [discountPrice, setDiscountPrice] = useState('')
+  const [temperament, setTemperament] = useState('Docile')
   const [photos, setPhotos] = useState([])
   const [fullProduct, setFullProduct] = useState(null)
   const [saving, setSaving] = useState(false)
@@ -30,6 +31,7 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
       setStockCount(numericStock)
       setMrpPrice(rawMrp)
       setDiscountPrice(rawPrice < rawMrp ? rawPrice : '')
+      setTemperament(item.temperament || item.rawProduct?.temperament || 'Docile')
       setFullProduct(item.rawProduct || item)
 
       // Show thumbnail immediately, then hydrate full gallery images for this single product
@@ -139,6 +141,7 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
           price: finalPrice,
           discounted_price: hasDiscount ? numericDiscount : null,
           is_low_stock: finalStock < 5,
+          temperament: temperament || 'Docile',
           image: primaryPhoto,
           thumbnail: compactThumb,
           images: compressedPhotos,
@@ -190,6 +193,7 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
           discountPercent,
           isLowStock: finalStock < 5,
           stockStatus: `${finalStock} in Stock`,
+          temperament: temperament || 'Docile',
           thumbnail: compactThumb
         })
       }
@@ -233,21 +237,39 @@ const EditStockModal = ({ isOpen, item, onClose, onSaveSuccess }) => {
 
         {/* Form Body */}
         <form onSubmit={handleSave} className="p-6 space-y-4">
-          {/* Stock Quantity */}
-          <div>
-            <label className="text-[10px] font-bold text-[#6E756F] uppercase tracking-[0.16em] mb-1.5 flex items-center gap-1.5">
-              <Package className="w-3.5 h-3.5 text-[#163422]" />
-              <span>STOCK QUANTITY IN HAND</span>
-            </label>
-            <input
-              type="number"
-              min="0"
-              value={stockCount}
-              onChange={(e) => setStockCount(e.target.value)}
-              placeholder="e.g. 42"
-              className="w-full bg-white border border-[#E5E2DC] hover:border-[#163422] focus:border-[#163422] rounded-md px-3.5 py-2.5 text-xs font-bold text-[#1C1B1B] focus:outline-none transition shadow-2xs"
-              required
-            />
+          {/* Stock Quantity & Specimen Type */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-[10px] font-bold text-[#6E756F] uppercase tracking-[0.16em] mb-1.5 flex items-center gap-1.5">
+                <Package className="w-3.5 h-3.5 text-[#163422]" />
+                <span>STOCK QUANTITY IN HAND</span>
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={stockCount}
+                onChange={(e) => setStockCount(e.target.value)}
+                placeholder="e.g. 42"
+                className="w-full bg-white border border-[#E5E2DC] hover:border-[#163422] focus:border-[#163422] rounded-md px-3.5 py-2.5 text-xs font-bold text-[#1C1B1B] focus:outline-none transition shadow-2xs"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="text-[10px] font-bold text-[#6E756F] uppercase tracking-[0.16em] mb-1.5 flex items-center gap-1.5">
+                <Tag className="w-3.5 h-3.5 text-[#163422]" />
+                <span>TEMPERAMENT</span>
+              </label>
+              <select
+                value={temperament}
+                onChange={(e) => setTemperament(e.target.value)}
+                className="w-full bg-white border border-[#E5E2DC] hover:border-[#163422] focus:border-[#163422] rounded-md px-3.5 py-2.5 text-xs font-bold text-[#1C1B1B] focus:outline-none transition shadow-2xs cursor-pointer"
+              >
+                <option value="Docile">Docile</option>
+                <option value="Skittish">Skittish</option>
+                <option value="Defensive">Defensive</option>
+              </select>
+            </div>
           </div>
 
           {/* Pricing Grid */}

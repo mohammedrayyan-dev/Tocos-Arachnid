@@ -13,6 +13,7 @@ const AdminProductCard = ({ product, isSelected, onDelete }) => {
     isFeatured,
     isHidden,
     originTag,
+    temperament,
     name,
     price,
     commonName,
@@ -55,6 +56,18 @@ const AdminProductCard = ({ product, isSelected, onDelete }) => {
             {originTag && (
               <span className="bg-white/95 backdrop-blur-xs text-[#1C1B1B] font-hanken font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs">
                 {originTag}
+              </span>
+            )}
+
+            {temperament && (
+              <span className={`backdrop-blur-xs text-white font-hanken font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs ${
+                temperament.toLowerCase().includes('defensive')
+                  ? 'bg-[#785832]/95'
+                  : temperament.toLowerCase().includes('skittish')
+                    ? 'bg-amber-700/95'
+                    : 'bg-[#163422]/90'
+              }`}>
+                {temperament}
               </span>
             )}
           </div>
